@@ -3,7 +3,9 @@
 
 <span style="color:yellow">**注意: Kaspaノードモニターは現在ベータ版です。バグが含まれている可能性があります。**</span>
 
-> **rusty-kaspa対応について**: 最新のrusty-kaspaでは旧 `getVirtualSelectedParentBlueScoreRequest` RPCが `getSinkBlueScoreRequest` に名称変更されました。本リポジトリではバックエンドのRPC呼び出しを更新し、`npm install` 後に `kaspajs` の同梱protoファイルへ自動的にパッチを当てる仕組み (`server/scripts/patch-kaspajs.js`) を追加しています。これにより最新のrusty-kaspaノードでも引き続き動作します。
+> **rusty-kaspa対応について**: 最新のrusty-kaspaでは旧 `getVirtualSelectedParentBlueScoreRequest` RPCが `getSinkBlueScoreRequest` に名称変更されました。本リポジトリではバックエンドのRPC呼び出しを更新し、`kaspajs` をリポジトリ内 (`server/lib/kaspajs/`) にベンダリングしたうえで protoファイルへ直接 `GetSinkBlueScore` 系メッセージを追加しています。これにより `npm install` のみで最新のrusty-kaspaノードに対応できます。
+>
+> **日本語版フォークについて**: 本リポジトリは元作者 [iMalFect](https://github.com/imalfect) のKaspaNodeMonitorをベースにした、kosugikunによる日本語版フォークです。UI・READMEを日本語化し、最新rusty-kaspaに対応させています。元のupstreamリポジトリへの貢献は行わず、独立した日本語版アプリとして開発を続けます。
 
 
 ## 表示される情報 📚
@@ -48,7 +50,7 @@ NodeJSのインストールが完了したら、次の手順に従ってくだ�
 
 1. このGitHubリポジトリをクローンします
 
-   		$ git clone https://github.com/imalfect/KaspaNodeMonitor
+   		$ git clone https://github.com/kosugikun/KaspaNodeMonitor
 2. クローンしたディレクトリに移動します
 
    		$ cd KaspaNodeMonitor
@@ -206,10 +208,12 @@ docker compose -f docker-compose-dev.yaml up -d
 - このコマンドを使うと、Kaspaノードモニターインスタンスの設定を簡単に変更できます
 
 ## コントリビュート
-プルリクエストは [GitHub](https://github.com/imalfect/KaspaNodeMonitor) で受け付けています。大きな変更を加える場合は、まず Issue を立てて変更内容を相談してください。
+本日本語版フォークへのプルリクエストは [GitHub](https://github.com/kosugikun/KaspaNodeMonitor) で受け付けています。大きな変更を加える場合は、まず Issue を立てて変更内容を相談してください。なお、本フォークは元のupstream ([imalfect/KaspaNodeMonitor](https://github.com/imalfect/KaspaNodeMonitor)) への変更提供は行いません。
 
 ## クレジット 🎩
-Kaspaノードモニターは [iMalFect](https://github.com/imalfect) によって作成されました
+- 元作者: [iMalFect](https://github.com/imalfect)
+- 日本語版フォーク・rusty-kaspa最新対応: [kosugikun](https://github.com/kosugikun)
+- 同梱している `kaspajs` ライブラリ（`server/lib/kaspajs/`）は [KaffinPX](https://github.com/GateKVite/Kaspajs) によるGPL-2.0ライセンスのライブラリを最新rusty-kaspa対応のためのproto修正を加えてベンダリングしたものです
 
 ## ライセンス 📜
-Kaspaノードモニターは [ISC](https://choosealicense.com/licenses/isc/) ライセンスで提供されています
+本体は [ISC](https://choosealicense.com/licenses/isc/) ライセンスで提供されています。ただし `server/lib/kaspajs/` 配下のコードは [GPL-2.0](https://choosealicense.com/licenses/gpl-2.0/) ライセンス（同フォルダの `LICENSE` を参照）です。

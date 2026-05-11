@@ -1,15 +1,19 @@
 {
   "name": "kaspanodemonitor",
-  "version": "0.2.2",
-  "description": "Kaspa Node Monitor is a tool that lets you monitor your Kaspa node in real time",
+  "version": "0.3.0",
+  "description": "Kaspaノードモニターはあなたのkaspaノードをリアルタイムで監視できる日本語版ツールです",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "cd server/ && npm start",
     "preinstall": "cd server/ && npm install && cd ../client/ && npm install"
   },
-  "author": "iMalFect",
+  "author": "kosugikun (日本語版フォーク), 元作者: iMalFect",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kosugikun/KaspaNodeMonitor.git"
+  },
   "dependencies": {
     "get-folder-size": "^4.0.0"
   }

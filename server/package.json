@@ -1,22 +1,28 @@
 {
   "name": "kaspanodemonitorbackend",
-  "version": "0.2.2",
+  "version": "0.3.0",
+  "description": "Kaspaノードモニター バックエンド（日本語版／最新rusty-kaspa対応）",
   "license": "ISC",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kosugikun/KaspaNodeMonitor.git"
+  },
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
-    "postinstall": "node scripts/patch-kaspajs.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
+    "@grpc/grpc-js": "^1.9.0",
+    "@grpc/proto-loader": "^0.7.0",
     "bignumber.js": "^9.1.1",
     "chalk": "^5.2.0",
     "dotenv": "^16.0.3",
     "express": "^4.18.2",
     "express-ws": "^5.0.2",
     "get-folder-size": "^4.0.0",
-    "kaspajs": "github:GateKVite/Kaspajs",
+    "kaspajs": "file:./lib/kaspajs",
     "loglevel": "^1.8.1",
     "modernlog": "^1.1.0",
     "morgan": "^1.10.0"

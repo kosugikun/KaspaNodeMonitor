@@ -1,15 +1,19 @@
 {
   "name": "kaspanodemonitorfrontend",
-  "version": "0.2.2",
-  "description": "Kaspa Node Monitor is a great tool to monitor your kaspa node",
+  "version": "0.3.0",
+  "description": "Kaspaノードモニターは、kaspaノードを監視するための日本語版フロントエンドです",
   "main": "index.js",
   "scripts": {
     "test": "webpack --mode production --config ./webpack.test.js",
     "dev": "webpack-dev-server",
     "build": "webpack --mode production --config ./webpack.prod.js"
   },
-  "author": "iMalFect",
+  "author": "kosugikun (日本語版フォーク), 元作者: iMalFect",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kosugikun/KaspaNodeMonitor.git"
+  },
   "dependencies": {
     "@emotion/react": "^11.10.5",
     "@emotion/styled": "^11.10.6",
