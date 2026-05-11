@@ -39,19 +39,19 @@ export default function WarningSection() {
         severity="warning"
         sx={{display: `${versionMismatch ? 'flex' : 'none'}`}}>
         {/* eslint-disable-next-line max-len */}
-          The frontend version ({frontendVersion}) doesn&apos;t match the backend version ({backendVersion}).
+          フロントエンドのバージョン ({frontendVersion}) がバックエンドのバージョン ({backendVersion}) と一致しません。
       </Alert>
       <Alert
         variant="filled"
         severity="error"
         sx={{display: `${backendConnError ? 'flex' : 'none'}`}}>
-          Cannot connect to the backend.
+          バックエンドに接続できません。
       </Alert>
       <Alert
         variant="filled"
         severity="error"
         sx={{display: `${nodeConnError ? 'flex' : 'none'}`}}>
-          Connected to backend, but can&apos;t reach the Kaspa node.
+          バックエンドには接続されていますが、Kaspaノードに到達できません。
       </Alert>
     </Stack>
   );

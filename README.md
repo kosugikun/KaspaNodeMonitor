@@ -1,216 +1,215 @@
-# Welcome to Kaspa Node Monitor 👋
-This tool lets you easily monitor your Kaspa Node.
+# Kaspaノードモニターへようこそ 👋
+このツールを使えば、Kaspaノードを簡単に監視できます。
 
-<span style="color:yellow">**NOTE: Kaspa Node Monitor is still in beta, it may contain bugs.**</span>
+<span style="color:yellow">**注意: Kaspaノードモニターは現在ベータ版です。バグが含まれている可能性があります。**</span>
+
+> **rusty-kaspa対応について**: 最新のrusty-kaspaでは旧 `getVirtualSelectedParentBlueScoreRequest` RPCが `getSinkBlueScoreRequest` に名称変更されました。本リポジトリではバックエンドのRPC呼び出しを更新し、`npm install` 後に `kaspajs` の同梱protoファイルへ自動的にパッチを当てる仕組み (`server/scripts/patch-kaspajs.js`) を追加しています。これにより最新のrusty-kaspaノードでも引き続き動作します。
 
 
-## Displayed information 📚
-Kaspa Node Monitor displays information such as:
+## 表示される情報 📚
+Kaspaノードモニターは以下のような情報を表示します:
 
-- Block count
-- Header count
-- Peers count
-- DAA Score
-- Blue score
-- Node version
-- Node sync status
-- Node network
-- Network difficulty
-- Hardware information (this can be disabled), such as:
-    - Hostname
-    - Location
-    - CPU Model
-    - CPU Thread Count
-    - RAM (Free & Total)
-    - System load
+- ブロック数
+- ヘッダー数
+- ピア数
+- DAAスコア
+- ブルースコア
+- ノードバージョン
+- ノードの同期状態
+- ノードのネットワーク
+- ネットワーク難易度
+- ハードウェア情報（無効化可能）:
+    - ホスト名
+    - ロケーション
+    - CPUモデル
+    - CPUスレッド数
+    - メモリ（空き / 合計）
+    - システム負荷
 
-## Setup ☎
-### The easy way - KasNodeMon CLI Tool
-Kaspa Node Monitor features a CLI Tool called [KasNodeMon](https://www.npmjs.com/package/kasnodemon), this tool lets you easily set up a new instance of the node monitor, as well as change configuration and update existing ones. It also has an ability to diagnose the most common issues with the node monitor.
+## セットアップ ☎
+### 簡単な方法 - KasNodeMon CLIツール
+Kaspaノードモニターには [KasNodeMon](https://www.npmjs.com/package/kasnodemon) という CLI ツールが用意されています。このツールを使えば、ノードモニターの新規セットアップ、設定変更、既存インスタンスの更新を簡単に行えます。さらに、よくある問題を診断する機能も備えています。
 
-**You need to have [NodeJS](https://nodejs.org/) installed on your system.**
+**事前にシステムへ [NodeJS](https://nodejs.org/) がインストールされている必要があります。**
 
-After NodeJS is installed on your system, you may follow these steps.
+NodeJSのインストールが完了したら、次の手順に従ってください。
 
-1. Run the `init` command
-	
+1. `init` コマンドを実行します
+
    		$ npx kasnodemon@latest init
-2. Answer all the questions prompted by the program, and wait for the process to finish
-3. **Success!** Kaspa Node Monitor is set up. To run it, visit the server directory, and run `npm start`. Quick, wasn't it?
+2. プログラムからの質問にすべて答え、処理が完了するのを待ちます
+3. **完了!** Kaspaノードモニターのセットアップは完了です。起動するには、`server` ディレクトリに移動して `npm start` を実行します。簡単でしたよね？
 
-### Cloning from GitHub & Building Manually
-Below you will find the instructions to set up Kaspa Node Monitor with your Kaspa Node. These instructions are for Linux, some steps may be different on other operating systems, for example `nano` is a linux package.
+### GitHubからクローンして手動でビルドする方法
+以下では、Kaspaノードをご自身のKaspaノードと組み合わせてセットアップする手順を説明します。これはLinux向けの手順であり、他のOSでは一部の手順が異なる場合があります（例えば `nano` はLinuxのパッケージです）。
 
-**You need to have [NodeJS](https://nodejs.org/) and [Git](https://git-scm.com/) installed on your system.**
-<span style="color:yellow">**NOTE: These instructions are for the beta version, the setup process on the final release may change.**</span>
+**事前にシステムへ [NodeJS](https://nodejs.org/) と [Git](https://git-scm.com/) がインストールされている必要があります。**
+<span style="color:yellow">**注意: 以下の手順はベータ版向けです。正式リリース版ではセットアップ手順が変更される可能性があります。**</span>
 
-1. Clone this GitHub Repository
+1. このGitHubリポジトリをクローンします
 
    		$ git clone https://github.com/imalfect/KaspaNodeMonitor
-2. Go to the cloned directory
+2. クローンしたディレクトリに移動します
 
    		$ cd KaspaNodeMonitor
-3. Install all the required packages
+3. 必要なパッケージをすべてインストールします
 
    		$ npm install
-4. Configure Kaspa Node Monitor
-    1. Configure the backend
-        1. Go to the backend directory
+4. Kaspaノードモニターを設定します
+    1. バックエンドの設定
+        1. バックエンドのディレクトリに移動します
 
            		$ cd server
-       
-        2. Copy the example .env file
+
+        2. .env のサンプルファイルをコピーします
 
            		$ cp .env.example .env
-    
-        3. Edit and save the .env file to your preferences with your favorite editor (More about the .env file later in the README)
+
+        3. お好みのエディタで .env を編集して保存します（.envの詳細は本READMEの後半を参照してください）
 
            		$ nano .env
-       
-        4. Go back to the main directory and follow the next steps
+
+        4. メインディレクトリに戻り、次の手順に進みます
 
            		$ cd ..
-       
-    2. Configure the frontend
-        1. Go to the frontend directory
+
+    2. フロントエンドの設定
+        1. フロントエンドのディレクトリに移動します
 
            		$ cd client
-       
-        2. Copy the example config.json file
+
+        2. config.json のサンプルファイルをコピーします
 
            		$ cp config.json.example config.json
-       
-        3. Edit and save the config.json file to your preferences with your favorite editor (More about the config.json file later in the README)
+
+        3. お好みのエディタで config.json を編集して保存します（config.jsonの詳細は本READMEの後半を参照してください）
 
            		$ nano config.json
-       
-        4. Build the frontend, and go back to the main directory and follow the next steps.
+
+        4. フロントエンドをビルドし、メインディレクトリに戻って次の手順に進みます
 
            		$ npm run build && cd ..
-       
-5. Once you're all finished with the configuration, and you've built the frontend you're ready to go! If you set the `SERVE_FRONTEND` parameter in the backend `.env` to `false`, you'll have to copy the `dist` folder from the `client` directory and serve it to the user. If you set it to true, it will be served automatically with the backend on the same port.
-6. Run the backend
+
+5. 設定とフロントエンドのビルドが終わったら準備完了です！バックエンドの `.env` で `SERVE_FRONTEND` を `false` に設定している場合は、`client` ディレクトリの `dist` フォルダをコピーしてユーザーに配信する必要があります。`true` に設定すると、バックエンドと同じポートで自動的に配信されます。
+6. バックエンドを起動します
 
 
     	$ npm start
 
-Congratulations! You have successfully set up Kaspa Node Monitor, and it is now running on the port that you've set, If you want the domain monitor to run under a domain, you'll have to configure it in your reverse proxy and/or DNS records.
+おめでとうございます！Kaspaノードモニターのセットアップが完了し、設定したポート上で稼働しています。ドメインで運用したい場合は、リバースプロキシやDNSレコードの設定を行ってください。
 
-## .env and config.json
-.env and config.json are configuration files for Kaspa Node Monitor, the .env file is used for the backend, and the config.json is used for the frontend. Both of them are explained below.
+## .env と config.json
+.env と config.json は Kaspaノードモニターの設定ファイルです。.env はバックエンド用、config.json はフロントエンド用に使用します。それぞれの内容は以下のとおりです。
 
 ### .env
-The .env file is used for the backend and can be found in the `backend` directory.
+.env ファイルはバックエンドで使用し、`backend` ディレクトリに配置します。
 
-#### Parameters
+#### パラメータ
 
-| Parameter                      | Description                                                                                                                                                                                                                        |
-|--------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ALLOW_SERVER_INFORMATION       | This setting allows the server to send information about itself to the client. If you're running the node monitor on a different machine that the node is running on, you'll be able to set the information manually in the future |
-| LOCATION                       | The location of the server the node runs on (preferably the country)                                                                                                                                                               |
-| LOG_LEVEL                      | This setting allows you to set the log level for the backend, the default one is `info`, if you want to see the debug information, you can set it to `debug`                                                                       |
-| PORT                           | The port that the server will run on                                                                                                                                                                                               |
-| HOST                           | The host ip that the node monitor should run on (hint: use 127.0.0.1 for local installation and 0.0.0.0 for public)                                                                                                                |
-| SERVE_FRONTEND                 | If you want to serve the frontend with the server, set this to true                                                                                                                                                                |
-| SERVER_INFORMATION_HOSTNAME    | Manually set hostname of the server, leave blank to use the host one.                                                                                                                                                              |
-| SERVER_INFORMATION_CPU_MODEL   | Manually set CPU Model Information of the server, leave blank to use the host one.                                                                                                                                                 |
-| SERVER_INFORMATION_CPU_THREADS | Manually set CPU Thread Count Information of the server, leave blank to use the host one.                                                                                                                                          |
+| パラメータ                     | 説明                                                                                                                                                                                                       |
+|--------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ALLOW_SERVER_INFORMATION       | サーバーが自分自身の情報をクライアントへ送信することを許可します。ノードとは別のマシンでノードモニターを動かす場合は、将来的に情報を手動で設定できるようになる予定です                                       |
+| LOCATION                       | ノードが稼働しているサーバーのロケーション（推奨は国名）                                                                                                                                                  |
+| LOG_LEVEL                      | バックエンドのログレベルを設定します。デフォルトは `info` です。デバッグ情報を表示したい場合は `debug` に設定してください                                                                                  |
+| PORT                           | サーバーが使用するポート                                                                                                                                                                                  |
+| HOST                           | ノードモニターを起動するホストIP（ヒント: ローカルでの利用は `127.0.0.1`、外部公開する場合は `0.0.0.0`）                                                                                                  |
+| SERVE_FRONTEND                 | フロントエンドをサーバー側で配信したい場合は `true` に設定します                                                                                                                                          |
+| SERVER_INFORMATION_HOSTNAME    | サーバーのホスト名を手動で設定します。空欄の場合はホストの値が使用されます                                                                                                                                |
+| SERVER_INFORMATION_CPU_MODEL   | サーバーのCPUモデル情報を手動で設定します。空欄の場合はホストの値が使用されます                                                                                                                           |
+| SERVER_INFORMATION_CPU_THREADS | サーバーのCPUスレッド数を手動で設定します。空欄の場合はホストの値が使用されます                                                                                                                           |
 
 
 ### config.json
-The config.json file is used for the frontend and can be found in the `client` directory
+config.json ファイルはフロントエンドで使用し、`client` ディレクトリに配置します。
 
-#### Parameters
+#### パラメータ
 
 ---
 
-| Parameter   | Description                                                                                                                                              |
-|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| welcomeText | This text will be displayed on the frontend under the Kaspa Node Monitor header                                                                          |
-| wsApiURL    | Put the WebSocket API URL here (eg. ws://127.0.0.1:3000/ws), it's basically your backend url with /ws added to it                                        |
-| theme       | This setting is used to specify the theme that the frontend will use, more on themes in the themes.md file, which can be found in the `client` directory |
-								
+| パラメータ  | 説明                                                                                                                                                       |
+|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| welcomeText | このテキストはフロントエンドの Kaspaノードモニター ヘッダーの下に表示されます                                                                              |
+| wsApiURL    | WebSocket APIのURL（例: `ws://127.0.0.1:3000/ws`）を指定します。バックエンドのURLに `/ws` を付けたものになります                                            |
+| theme       | フロントエンドで使用するテーマを指定します。テーマの詳細は `client` ディレクトリにある themes.md を参照してください                                         |
+
 ---
 
 ## Docker
 
-_IMPORTANT_: When using with Docker, your Hardware information for RAM and Load will be what Docker has access to. It will not represent the state of the host.
+_重要_: Dockerで使用する場合、メモリや負荷などのハードウェア情報はホストではなくDockerが利用可能な値になります。ホスト全体の状態は反映されません。
 
-### Production
+### 本番環境
 
-_NOTE_: Temporary. When released, this will be using a published image.
+_注意_: 一時的な構成です。正式リリース後は公開済みイメージを使用するようになります。
 
-It is expected you run this in the server that's running `kaspad`.
+`kaspad` が稼働しているサーバー上で実行することを想定しています。
 
-Frontend will be accessible via port `80`.
+フロントエンドはポート `80` でアクセスできます。
 
-Backend will be accessible via `8124`
+バックエンドはポート `8124` でアクセスできます。
 
-To use with Docker, run the command:
+Dockerで利用するには次のコマンドを実行します:
 
 ```
-cd <root of folder>
+cd <ルートディレクトリ>
 docker compose up -d
 ```
 
-### Development
+### 開発環境
 
-To use with Docker for development, run the command:
+Dockerで開発用に利用するには次のコマンドを実行します:
 
 ```
-cd <root of folder>
+cd <ルートディレクトリ>
 docker compose -f docker-compose-dev.yaml up -d
 ```
 
-If this is the first time you run `docker-compose up`, it will take about 5mins to install dependencies. You should have `node_modules` in both `client` and `server` folders.
+`docker-compose up` を初めて実行する場合、依存パッケージのインストールに約5分かかります。完了すると `client` と `server` の両方に `node_modules` が作成されます。
 
-After it's done installing, you can access the monitor at `localhost:2989`.
+インストールが完了したら、`localhost:2989` でモニターにアクセスできます。
 
-### Config changes for Docker
+### Docker向け設定変更
 
-Changes to `server/.env`:
-- If you're running the `server` container on the same host as kaspad, you can use the NODE_URL: `NODE_URL=host.docker.internal:16110`
+`server/.env` への変更点:
+- `server` コンテナをkaspadと同じホストで実行している場合、`NODE_URL=host.docker.internal:16110` を使用できます
 
-Changes to `client/config.json`:
-- Use this for `wsApiURL`: `"wsApiURL": "ws://127.0.0.1:8124/ws"`
-  - The `8124` here matches the port in `docker-compose.yaml`
+`client/config.json` への変更点:
+- `wsApiURL` に次を設定してください: `"wsApiURL": "ws://127.0.0.1:8124/ws"`
+  - `8124` は `docker-compose.yaml` のポートと一致しています
 
-## Other commands for `KasNodeMon`
+## `KasNodeMon` のその他のコマンド
 ### `kasnodemon diagnose`
-- Directory can be specified with the `-d` flag, otherwise the current one is used
-- Checks for the most common errors in a node monitor installation
+- `-d` フラグでディレクトリを指定できます。指定しない場合はカレントディレクトリが使用されます
+- ノードモニターのインストールに関するよくあるエラーをチェックします
 
 ---
- 
+
 ### `kasnodemon checkUpdates`
-- Directory can be specified with the `-d` flag, otherwise the current one is used
-- Checks for available updates for the kaspa node monitor instance 
+- `-d` フラグでディレクトリを指定できます。指定しない場合はカレントディレクトリが使用されます
+- Kaspaノードモニターインスタンスの利用可能なアップデートを確認します
 
 ---
- 
+
 ### `kasnodemon update`
-- Directory can be specified with the `-d` flag, otherwise the current one is used
-- Updates the kaspa node monitor instance, configs remain unchanged, changes made to the code will be overwritten.
+- `-d` フラグでディレクトリを指定できます。指定しない場合はカレントディレクトリが使用されます
+- Kaspaノードモニターインスタンスを更新します。設定はそのまま維持されますが、コードに加えた変更は上書きされます
 
 ---
- 
+
 ### `kasnodemon nodeStatus <ip>`
-- This command lets you easily check the status of any kaspa node from the command line, simply execute the command and the most important information about the node will appear.
+- このコマンドを使えば、コマンドラインから任意のKaspaノードの状態を簡単にチェックできます。実行するだけで、ノードに関する重要な情報が表示されます
 
 ---
- 
+
 ### `kasnodemon config <type>`
-- Type (`client`/`server`)
-- This command lets you change the configuration of the kaspa node monitor instance with ease
+- 種類 (`client` / `server`)
+- このコマンドを使うと、Kaspaノードモニターインスタンスの設定を簡単に変更できます
 
-## Contributing
-Pull requests are welcome on our [GitHub](https://github.com/imalfect/KaspaNodeMonitor). For major changes, please open an issue first to discuss what you would like to change.
+## コントリビュート
+プルリクエストは [GitHub](https://github.com/imalfect/KaspaNodeMonitor) で受け付けています。大きな変更を加える場合は、まず Issue を立てて変更内容を相談してください。
 
-## Credits 🎩
-Kaspa Node Monitor is created by [iMalFect](https://github.com/imalfect)
+## クレジット 🎩
+Kaspaノードモニターは [iMalFect](https://github.com/imalfect) によって作成されました
 
-## License 📜
-Kaspa Node Monitor is licensed under [ISC](https://choosealicense.com/licenses/isc/)
-
-
-
+## ライセンス 📜
+Kaspaノードモニターは [ISC](https://choosealicense.com/licenses/isc/) ライセンスで提供されています

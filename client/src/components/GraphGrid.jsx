@@ -19,12 +19,12 @@ export default function GraphGrid() {
     <Grid container spacing={8} sx={{mt: 3}}>
       <Grid item xs={12} md={6}>
         <DataGraph
-          title="Difficulty"
+          title="難易度"
           ref={difficultyRef}/>
       </Grid>
       <Grid item xs={12} md={6}>
         <DataGraph
-          title="Hashrate"
+          title="ハッシュレート"
           ref={hashrateRef}
           yTickAdornment="H/s"/>
       </Grid>

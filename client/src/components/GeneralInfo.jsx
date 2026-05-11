@@ -35,23 +35,23 @@ export default function GeneralInfo() {
         sx={{minWidth: 1}}>
         <Grid item xs={1} md={2} lg={3.5} align="center">
           <InfoBox
-            title="Block Count"
+            title="ブロック数"
             value={numberFormatter.format(blockCount)}/>
         </Grid>
         <Grid item xs={1} md={2} lg={3.5} align="center">
           <InfoBox
-            title="Header Count"
+            title="ヘッダー数"
             value={numberFormatter.format(headerCount)}/>
         </Grid>
         <Grid item xs={1} md={2} lg={3} align="center">
           <InfoBox
-            title="Peers"
+            title="ピア数"
             skipProg={true}
             value={peersCount}/>
         </Grid>
         <Grid item xs={1} md={4} align="center">
           <InfoBox
-            title="DAA Score"
+            title="DAAスコア"
             value={numberFormatter.format(daaScore)}/>
         </Grid>
       </Grid>

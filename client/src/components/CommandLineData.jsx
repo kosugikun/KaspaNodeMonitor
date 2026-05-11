@@ -32,7 +32,7 @@ export default function CommandLineData() {
   return (
     <Container sx={{mt: 2, mb: 2, whiteSpace: 'pre'}}>
       <Typography variant="h3" sx={{fontWeight: 800, mb: 3}}>
-        KASPA NODE MONITOR
+        KASPAノードモニター
       </Typography>
       <Typography variant="h5" sx={{fontWeight: 800}}>
         {config.welcomeText}
@@ -42,12 +42,12 @@ export default function CommandLineData() {
       <Grid container spacing={8} sx={{mt: 3}}>
         <Grid item xs={12} md={6}>
           <Typography variant="h4" sx={{fontWeight: 800, mb: 3}}>
-            Node Status
+            ノード状態
           </Typography>
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                Status SYNC RPC:
+                同期状態 (RPC):
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {nodeData.isSyncedRPC.toString()}
@@ -57,7 +57,7 @@ export default function CommandLineData() {
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                Status SYNC TIMESTAMP:
+                同期状態 (タイムスタンプ):
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {nodeData.isSyncedTimestamp.toString()}
@@ -67,7 +67,7 @@ export default function CommandLineData() {
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                PEERS COUNT:
+                ピア数:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {nodeData.peers}
@@ -77,7 +77,7 @@ export default function CommandLineData() {
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                VERSION:
+                バージョン:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {nodeData.version}
@@ -87,12 +87,12 @@ export default function CommandLineData() {
         </Grid>
         <Grid item xs={12} md={6}>
           <Typography variant="h4" sx={{fontWeight: 800, mb: 3}}>
-            Network Status
+            ネットワーク状態
           </Typography>
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                NETWORK:
+                ネットワーク:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {network}
@@ -102,7 +102,7 @@ export default function CommandLineData() {
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                DIFFICULTY:
+                難易度:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {numberFormatter.format(nodeData.difficulty)}
@@ -112,7 +112,7 @@ export default function CommandLineData() {
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                MEMPOOL SIZE:
+                メモリプールサイズ:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {numberFormatter.format(nodeData.mempoolSize)}
@@ -122,7 +122,7 @@ export default function CommandLineData() {
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                BLUE SCORE:
+                ブルースコア:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {numberFormatter.format(nodeData.blueScore)}
@@ -132,12 +132,12 @@ export default function CommandLineData() {
         </Grid>
         <Grid item xs={12} md={6}>
           <Typography variant="h4" sx={{fontWeight: 800, mb: 3}}>
-              Host status
+              ホスト状態
           </Typography>
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                HOSTNAME:
+                ホスト名:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {hardwareData.hostname}
@@ -157,7 +157,7 @@ export default function CommandLineData() {
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                THREADS:
+                スレッド数:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {hardwareData.cpuThreads}
@@ -167,7 +167,7 @@ export default function CommandLineData() {
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                TOTAL MEM:
+                総メモリ:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {/* eslint-disable-next-line max-len */}
@@ -178,7 +178,7 @@ export default function CommandLineData() {
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                FREE MEM:
+                空きメモリ:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {/* eslint-disable-next-line max-len */}
@@ -189,7 +189,7 @@ export default function CommandLineData() {
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                SERVER LOAD:
+                サーバー負荷:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {hardwareData.load}
@@ -199,7 +199,7 @@ export default function CommandLineData() {
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                NODE SIZE:
+                ノードサイズ:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {hardwareData.nodeSize ? new BigNumber(hardwareData.nodeSize)
@@ -211,12 +211,12 @@ export default function CommandLineData() {
         </Grid>
         <Grid item xs={12} md={6}>
           <Typography variant="h4" sx={{fontWeight: 800, mb: 3}}>
-                Block Info
+                ブロック情報
           </Typography>
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                BLOCK COUNT:
+                ブロック数:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {numberFormatter.format(nodeData.blockCount)}
@@ -226,7 +226,7 @@ export default function CommandLineData() {
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                HEADER COUNT:
+                ヘッダー数:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {numberFormatter.format(nodeData.headerCount)}
@@ -236,7 +236,7 @@ export default function CommandLineData() {
           <Typography variant="h5" sx={{fontWeight: 800}}>
             <Grid container direction="row">
               <Grid item sx={{mr: 'auto'}}>
-                DAA SCORE:
+                DAAスコア:
               </Grid>
               <Grid item sx={{ml: 'auto'}}>
                 {numberFormatter.format(nodeData.daaScore)}

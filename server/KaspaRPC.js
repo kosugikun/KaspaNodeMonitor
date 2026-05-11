@@ -110,7 +110,8 @@ export async function getNodeInfo() {
         isSynced: 'Error',
       };
     });
-    const blueScore = await rpc.request('getVirtualSelectedParentBlueScoreRequest', {}).catch((e) => {
+    // rusty-kaspa renamed getVirtualSelectedParentBlueScoreRequest to getSinkBlueScoreRequest.
+    const blueScore = await rpc.request('getSinkBlueScoreRequest', {}).catch((e) => {
       console.log(`KasNodeMon encountered an error while fetching node info: ${JSON.stringify(e)}`);
       // set to 0 if error
       return {

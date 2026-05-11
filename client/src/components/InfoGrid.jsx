@@ -30,40 +30,40 @@ export default function InfoGrid() {
             <CheckRoundedIcon /> : <CloseRoundedIcon />;
         setNodeData([
           {
-            'name': 'Node Version',
+            'name': 'ノードバージョン',
             'value': data.version,
           },
           {
-            'name': 'Sync status (By gRPC)',
+            'name': '同期状態 (gRPCによる)',
             'value': syncRPCIcon,
           },
           {
-            'name': 'Sync status (By Block Timestamp)',
+            'name': '同期状態 (ブロックタイムスタンプによる)',
             'value': syncTimestampIcon,
           },
         ]);
         // Set network data
         setNetworkData([
           {
-            'name': 'Network',
+            'name': 'ネットワーク',
             'value': currentNetwork,
           },
           {
-            'name': 'Difficulty',
+            'name': '難易度',
             'value': numberFormatter.format(data.difficulty),
           },
           {
-            'name': 'Hashrate',
+            'name': 'ハッシュレート',
             'value': numberFormatter.format(
                 new BigNumber(data.hashRate).shiftedBy(-12).toFixed(2),
             ) + ' TH/s',
           },
           {
-            'name': 'Mempool Size',
+            'name': 'メモリプールサイズ',
             'value': numberFormatter.format(data.mempoolSize),
           },
           {
-            'name': 'Blue Score',
+            'name': 'ブルースコア',
             'value': numberFormatter.format(data.blueScore),
           },
         ]);
@@ -72,32 +72,32 @@ export default function InfoGrid() {
         console.log('hw data changed');
         setHardwareData([
           {
-            'name': 'Hostname',
+            'name': 'ホスト名',
             'value': data.hostname,
           },
           {
-            'name': 'Location',
+            'name': 'ロケーション',
             'value': data.location,
           },
           {
-            'name': 'CPU Model',
+            'name': 'CPUモデル',
             'value': data.cpuModel,
           },
           {
-            'name': 'CPU Threads',
+            'name': 'CPUスレッド数',
             'value': data.cpuThreads,
           },
           {
-            'name': 'RAM',
+            'name': 'メモリ',
             // eslint-disable-next-line max-len
             'value': `${numberFormatter.format(data.freeRam)} / ${numberFormatter.format(data.totalRam)} MB`,
           },
           {
-            'name': 'Load',
+            'name': '負荷',
             'value': data.load,
           },
           {
-            'name': 'Node Size',
+            'name': 'ノードサイズ',
             'value': data.nodeSize ? `${new BigNumber(data.nodeSize)
                 .shiftedBy(-9)
                 .toFixed(2)} GB` : 'N/A',
@@ -120,19 +120,19 @@ export default function InfoGrid() {
         sx={{minWidth: 1}}>
         <Grid item xs={1} md={1} lg={3}>
           <Typography variant="h3" sx={{fontWeight: 800, mb: 3}}>
-            Node Info
+            ノード情報
           </Typography>
           <InfoTable data={nodeData}/>
         </Grid>
         <Grid item xs={1} md={1} lg={3.2}>
           <Typography variant="h3" sx={{fontWeight: 800, mb: 3}}>
-            Network
+            ネットワーク
           </Typography>
           <InfoTable data={networkData}/>
         </Grid>
         <Grid item xs={1} md={1} lg={3}>
           <Typography variant="h3" sx={{fontWeight: 800, mb: 3}}>
-            Hardware
+            ハードウェア
           </Typography>
           <InfoTable data={hardwareData}/>
         </Grid>

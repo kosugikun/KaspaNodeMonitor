@@ -21,7 +21,7 @@ export default function WelcomeSection() {
         sx={{width: 1}}>
         <Grid item xs={2} md={2} lg={1}>
           <Typography variant="h3" sx={{fontWeight: 800, mb: 3}}>
-              Kaspa Node Monitor
+              Kaspaノードモニター
           </Typography>
           <Typography variant="h5" sx={{fontWeight: 800}}>
             {config.welcomeText}
